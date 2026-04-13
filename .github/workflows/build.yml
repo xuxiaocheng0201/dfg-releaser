@@ -7,7 +7,7 @@ on:
 env:
   CARGO_TERM_COLOR: always
   RUST_BACKTRACE: full
-  GIT_REF: 7a5da8a622932edbc7ad1a3d4e5bdddf235785aa
+  GIT_REF: 99a7dfdd6f28b84252520fa2117653c36889e853
 
 jobs:
   build:
@@ -27,8 +27,7 @@ jobs:
       - name: Cache
         uses: Swatinem/rust-cache@v2
         with:
-          prefix-key: dfg-release-windows-x86_64
-          cache-workspace-crates: true
+          prefix-key: dfg-release
 
       - name: Build
         run: cargo build --release
