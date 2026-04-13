@@ -28,6 +28,7 @@ jobs:
         uses: Swatinem/rust-cache@v2
         with:
           prefix-key: dfg-release-windows-x86_64
+          cache-workspace-crates: true
 
       - name: Build
         run: cargo build --release
