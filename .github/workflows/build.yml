@@ -7,7 +7,7 @@ on:
 env:
   CARGO_TERM_COLOR: always
   RUST_BACKTRACE: full
-  GIT_REF: 8cb15d9e238d7dd3d82bcb26e8bc3cf12ee80b5c
+  GIT_REF: 7a5da8a622932edbc7ad1a3d4e5bdddf235785aa
 
 jobs:
   build:
@@ -25,15 +25,9 @@ jobs:
         run: rustc --version
 
       - name: Cache
-        uses: actions/cache@v5
+        uses: Swatinem/rust-cache@v2
         with:
-          path: |
-            ~/.cargo/bin/
-            ~/.cargo/registry/index/
-            ~/.cargo/registry/cache/
-            ~/.cargo/git/db/
-            ./target/
-          key: dfg-release-windows-x86_64
+          prefix-key: dfg-release-windows-x86_64
 
       - name: Build
         run: cargo build --release
