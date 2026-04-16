@@ -7,7 +7,6 @@ on:
 env:
   CARGO_TERM_COLOR: always
   RUST_BACKTRACE: full
-  GIT_REF: 99a7dfdd6f28b84252520fa2117653c36889e853
 
 jobs:
   build:
@@ -19,20 +18,53 @@ jobs:
         with:
           repository: xuxiaocheng0201/dfg
           token: ${{ secrets.GH_TOKEN }}
-          ref: ${{ env.GIT_REF }}
+          ref: 7a83d614294447a07e0a20751e0c33cb01187307
 
       - name: Check rust version
-        run: rustc --version
+        run: rustup --version
+
+      - name: Setup flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Check flutter version
+        run: flutter --version
 
       - name: Cache
-        uses: Swatinem/rust-cache@v2
+        uses: actions/cache@v5
         with:
-          prefix-key: dfg-release
+          path: |
+            ~/.cargo/bin/
+            ~/.cargo/registry/index/
+            ~/.cargo/registry/cache/
+            ~/.cargo/git/db/
+            ./dfg_ui/rust/target/
+            ./dfg_ui/.dart_tool/
+            ./dfg_ui/build/
+          key: dfg-ui-release-windows-x86_64
 
-      - name: Build
-        run: cargo build --release
+      - name: Install cargo tools
+        uses: taiki-e/install-action@v2
+        with:
+          tool: flutter_rust_bridge_codegen@2.12.0,cargo-expand
+
+      - name: Generate code
+        working-directory: ./dfg_ui
+        run: |
+          flutter_rust_bridge_codegen integrate --no-integration-test --no-write-lib --no-dart-fix --no-dart-format 
+          flutter pub get
+          flutter_rust_bridge_codegen generate
+          flutter create . --platforms=windows
+
+      - name: Build release
+        working-directory: ./dfg_ui
+        run: |
+          rustup run stable cargo build --manifest-path ./rust/Cargo.toml -p rust_lib_dfg_ui --release --target x86_64-pc-windows-msvc --target-dir ./build/windows/x64/plugins/rust_lib_dfg_ui/cargokit_build
+          flutter build windows --release
 
       - name: Upload
         uses: actions/upload-artifact@v6
         with:
-          path: target/release/dfg.exe
+          path: dfg_ui/build/windows/x64/runner/Release
