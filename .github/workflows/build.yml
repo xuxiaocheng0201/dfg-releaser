@@ -18,7 +18,7 @@ jobs:
         with:
           repository: xuxiaocheng0201/dfg
           token: ${{ secrets.GH_TOKEN }}
-          ref: 7a83d614294447a07e0a20751e0c33cb01187307
+          ref: 8f46e6e79832720d65678a124c897cb2f0f3d049
 
       - name: Check rust version
         run: rustup --version
