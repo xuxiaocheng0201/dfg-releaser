@@ -7,7 +7,7 @@ on:
 env:
   CARGO_TERM_COLOR: always
   RUST_BACKTRACE: full
-  GIT_REF: 1de9bf1e82fe8d073e8faf958ba84f3f22a31e8d
+  GIT_REF: f33055e4311cdcb229a5946053ba9c0af4fc7360
 
 jobs:
   build:
@@ -30,7 +30,7 @@ jobs:
           prefix-key: dfg-release
 
       - name: Build
-        run: cargo build --release
+        run: cargo build --release --features release-tracer
 
       - name: Upload
         uses: actions/upload-artifact@v6
