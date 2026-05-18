@@ -30,7 +30,7 @@ jobs:
           prefix-key: dfg-release
 
       - name: Build
-        run: cargo build --release --features release-tracer
+        run: cargo build --release
 
       - name: Upload
         uses: actions/upload-artifact@v6
