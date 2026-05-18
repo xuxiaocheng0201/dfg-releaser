@@ -7,7 +7,7 @@ on:
 env:
   CARGO_TERM_COLOR: always
   RUST_BACKTRACE: full
-  GIT_REF: e011dbd82c8d02bb83fd7250fe34e8f37a4b9a76
+  GIT_REF: bbbf8b16a89bae6695e673ceed11362ea5706502
 
 jobs:
   build:
